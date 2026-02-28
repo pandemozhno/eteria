@@ -1,0 +1,948 @@
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Етрия | Студия маникюра</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Emotion-based palette
+                        trust: {
+                            DEFAULT: '#1E3A8A',
+                            light: '#3B82F6',
+                            dark: '#1E40AF'
+                        },
+                        calm: {
+                            DEFAULT: '#A7F3D0',
+                            light: '#D1FAE5',
+                            dark: '#6EE7B7'
+                        },
+                        love: {
+                            DEFAULT: '#EC4899',
+                            light: '#F472B6',
+                            dark: '#DB2777'
+                        },
+                        anticipation: {
+                            DEFAULT: '#10B981',
+                            light: '#34D399',
+                            dark: '#059669'
+                        },
+                        // Neutral palette
+                        cream: '#FFFBF0',
+                        warm: '#FFF5E6',
+                        soft: '#F8F5F2'
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #FFFBF0 0%, #FFF5E6 100%);
+            min-height: 100vh;
+        }
+        
+        /* Smooth animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Hover effects */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.15);
+        }
+        
+        /* Image zoom effect */
+        .image-zoom {
+            overflow: hidden;
+        }
+        
+        .image-zoom img {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .image-zoom:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Button pulse */
+        .btn-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(236, 72, 153, 0.6);
+            }
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #EC4899, #10B981);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Portfolio card */
+        .portfolio-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        /* Service card */
+        .service-card {
+            background: white;
+            border: 1px solid rgba(236, 72, 153, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            border-color: #EC4899;
+            background: linear-gradient(135deg, #FFF5F7 0%, white 100%);
+        }
+        
+        /* Price tag */
+        .price-tag {
+            background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        /* Testimonial */
+        .testimonial {
+            background: white;
+            border-left: 4px solid #EC4899;
+        }
+        
+        /* Floating elements */
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #EC4899 0%, #10B981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        /* Loading animation */
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #F3F3F3;
+            border-top: 3px solid #EC4899;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">💅</span>
+                    <span class="font-display font-bold text-xl text-trust">Етрия</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="nav-link text-gray-700 hover:text-love transition-colors">О нас</a>
+                    <a href="#portfolio" class="nav-link text-gray-700 hover:text-love transition-colors">Портфолио</a>
+                    <a href="#services" class="nav-link text-gray-700 hover:text-love transition-colors">Услуги</a>
+                    <a href="#prices" class="nav-link text-gray-700 hover:text-love transition-colors">Цены</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-love transition-colors">Контакты</a>
+                </div>
+                
+                <a href="https://t.me/Salon_krasotyy" target="_blank" class="hidden md:inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-love to-love-dark text-white rounded-full font-medium hover-lift btn-pulse">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.52-1.4.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.44-.42-1.38-.88.03-.24.37-.49 1.03-.75 4.04-1.76 6.74-2.92 8.09-3.48 3.85-1.6 4.64-1.89 5.17-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.13-.03.26z"/>
+                    </svg>
+                    Записаться
+                </a>
+                
+                <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed inset-0 bg-white z-50 md:hidden">
+            <div class="flex flex-col items-center justify-center h-full space-y-8">
+                <button onclick="toggleMobileMenu()" class="absolute top-4 right-4 p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <a href="#about" onclick="toggleMobileMenu()" class="text-2xl text-gray-700">О нас</a>
+                <a href="#portfolio" onclick="toggleMobileMenu()" class="text-2xl text-gray-700">Портфолио</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="text-2xl text-gray-700">Услуги</a>
+                <a href="#prices" onclick="toggleMobileMenu()" class="text-2xl text-gray-700">Цены</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="text-2xl text-gray-700">Контакты</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-love/10 rounded-full blur-3xl float"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-calm/20 rounded-full blur-3xl float" style="animation-delay: 1s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <span class="inline-block px-4 py-2 bg-calm-light text-anticipation-dark rounded-full text-sm font-medium mb-6">
+                        ✨ Студия маникюра в Москве
+                    </span>
+                    <h1 class="font-display text-5xl lg:text-6xl font-bold text-trust leading-tight mb-6">
+                        Ваши руки deserve
+                        <span class="gradient-text"> совершенство</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Профессиональный маникюр и педикюр в уютной атмосфере. 
+                        Индивидуальный подход, качественные материалы и любовь к каждому клиенту.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="https://t.me/Salon_krasotyy" target="_blank" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-love to-love-dark text-white rounded-full font-medium hover-lift btn-pulse">
+                            Записаться онлайн
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                        <a href="#portfolio" class="inline-flex items-center px-8 py-4 border-2 border-trust text-trust rounded-full font-medium hover:bg-trust hover:text-white transition-all">
+                            Смотреть работы
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-12">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-love">4.8</div>
+                            <div class="text-sm text-gray-500">Рейтинг</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-anticipation">500+</div>
+                            <div class="text-sm text-gray-500">Клиентов</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-trust">100%</div>
+                            <div class="text-sm text-gray-500">Качество</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in" style="transition-delay: 0.2s;">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-love/20 to-calm/20 rounded-3xl transform rotate-3"></div>
+                        <img src="https://image.qwenlm.ai/public_source/42533835-7a2b-4197-9240-0324f4c0acd7/1ac9d9a6d-7ef1-40ad-8645-6c1fe2d28b00.png" 
+                             alt="Интерьер салона Етрия" 
+                             class="relative rounded-3xl shadow-2xl w-full h-[500px] object-cover">
+                        
+                        <!-- Floating badge -->
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl float">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-3xl">🏆</span>
+                                <div>
+                                    <div class="font-bold text-trust">Топ салон</div>
+                                    <div class="text-sm text-gray-500">Гольяново, 2025</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="inline-block px-4 py-2 bg-love/10 text-love rounded-full text-sm font-medium mb-4">
+                    💅 Наши работы
+                </span>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-trust mb-4">
+                    Портфолио
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Каждая работа — это искусство. Посмотрите на наши лучшие маникюры
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Portfolio Item 1 -->
+                <div class="portfolio-card fade-in hover-lift">
+                    <div class="image-zoom">
+                        <img src="https://i.ibb.co/6y8H5q1W/image.png" 
+                             alt="Нюдовый маникюр" 
+                             class="w-full h-80 object-cover">
+                    </div>
+                    <div class="portfolio-overlay"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white opacity-0 hover:opacity-100 transition-opacity">
+                        <h3 class="font-display text-xl font-bold mb-1">Нюдовая классика</h3>
+                        <p class="text-sm">Естественная красота</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 2 -->
+                <div class="portfolio-card fade-in hover-lift" style="transition-delay: 0.1s;">
+                    <div class="image-zoom">
+                        <img src="https://i.ibb.co/3S2fQqLH/image.png" 
+                             alt="Розовый маникюр" 
+                             class="w-full h-80 object-cover">
+                    </div>
+                    <div class="portfolio-overlay"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white opacity-0 hover:opacity-100 transition-opacity">
+                        <h3 class="font-display text-xl font-bold mb-1">Нежный розовый</h3>
+                        <p class="text-sm">Яркость и стиль</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 3 -->
+                <div class="portfolio-card fade-in hover-lift" style="transition-delay: 0.2s;">
+                    <div class="image-zoom">
+                        <img src="https://i.ibb.co/5jv9y0q3/image.png" 
+                             alt="Светлый маникюр" 
+                             class="w-full h-80 object-cover">
+                    </div>
+                    <div class="portfolio-overlay"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white opacity-0 hover:opacity-100 transition-opacity">
+                        <h3 class="font-display text-xl font-bold mb-1">Молочный блеск</h3>
+                        <p class="text-sm">Элегантность в деталях</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 4 -->
+                <div class="portfolio-card fade-in hover-lift" style="transition-delay: 0.3s;">
+                    <div class="image-zoom">
+                        <img src="https://i.ibb.co/3MhVJZ3B/image.png" 
+                             alt="Яркий розовый" 
+                             class="w-full h-80 object-cover">
+                    </div>
+                    <div class="portfolio-overlay"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white opacity-0 hover:opacity-100 transition-opacity">
+                        <h3 class="font-display text-xl font-bold mb-1">Сочный фуксия</h3>
+                        <p class="text-sm">Для смелых натур</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 5 -->
+                <div class="portfolio-card fade-in hover-lift" style="transition-delay: 0.4s;">
+                    <div class="image-zoom">
+                        <img src="https://i.ibb.co/3z7w8xqY/image.png" 
+                             alt="Красный маникюр" 
+                             class="w-full h-80 object-cover">
+                    </div>
+                    <div class="portfolio-overlay"></div>
+                    <div class="absolute bottom-4 left-4 right-4 text-white opacity-0 hover:opacity-100 transition-opacity">
+                        <h3 class="font-display text-xl font-bold mb-1">Красная классика</h3>
+                        <p class="text-sm">Вечная элегантность</p>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Item 6 - CTA -->
+                <div class="portfolio-card fade-in hover-lift bg-gradient-to-br from-love to-love-dark flex items-center justify-center" style="transition-delay: 0.5s;">
+                    <div class="text-center text-white p-8">
+                        <span class="text-5xl mb-4 block">📸</span>
+                        <h3 class="font-display text-2xl font-bold mb-2">Хотите так же?</h3>
+                        <p class="mb-6 opacity-90">Запишитесь на маникюр</p>
+                        <a href="https://t.me/Salon_krasotyy" target="_blank" class="inline-block px-6 py-3 bg-white text-love rounded-full font-medium hover:bg-calm-light transition-colors">
+                            Записаться
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="inline-block px-4 py-2 bg-anticipation/10 text-anticipation-dark rounded-full text-sm font-medium mb-4">
+                    ✨ Что мы предлагаем
+                </span>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-trust mb-4">
+                    Наши услуги
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Полный спектр услуг для красоты ваших рук и ног
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="service-card p-6 rounded-2xl fade-in">
+                    <div class="w-14 h-14 bg-love/10 rounded-2xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">💅</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-trust mb-2">Маникюр</h3>
+                    <p class="text-gray-600 text-sm mb-4">Классический, аппаратный и комбинированный маникюр</p>
+                    <span class="price-tag">от 1000 ₽</span>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card p-6 rounded-2xl fade-in" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-calm/20 rounded-2xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">🎨</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-trust mb-2">Гель-лак</h3>
+                    <p class="text-gray-600 text-sm mb-4">Стойкое покрытие с широким выбором цветов</p>
+                    <span class="price-tag">от 2000 ₽</span>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card p-6 rounded-2xl fade-in" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-trust/10 rounded-2xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">✨</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-trust mb-2">Дизайн</h3>
+                    <p class="text-gray-600 text-sm mb-4">Индивидуальный дизайн любой сложности</p>
+                    <span class="price-tag">от 500 ₽</span>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card p-6 rounded-2xl fade-in" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 bg-anticipation/10 rounded-2xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">🦵</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-trust mb-2">Педикюр</h3>
+                    <p class="text-gray-600 text-sm mb-4">Профессиональный уход за вашими ножками</p>
+                    <span class="price-tag">от 1500 ₽</span>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card p-6 rounded-2xl fade-in" style="transition-delay: 0.4s;">
+                    <div class="w-14 h-14 bg-love/10 rounded-2xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">👁️</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-trust mb-2">Ресницы</h3>
+                    <p class="text-gray-600 text-sm mb-4">Наращивание и ламинирование ресниц</p>
+                    <span class="price-tag">от 2500 ₽</span>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card p-6 rounded-2xl fade-in" style="transition-delay: 0.5s;">
+                    <div class="w-14 h-14 bg-calm/20 rounded-2xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">🎭</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-trust mb-2">Брови</h3>
+                    <p class="text-gray-600 text-sm mb-4">Коррекция, окрашивание, ламинирование</p>
+                    <span class="price-tag">от 800 ₽</span>
+                </div>
+                
+                <!-- Service 7 -->
+                <div class="service-card p-6 rounded-2xl fade-in" style="transition-delay: 0.6s;">
+                    <div class="w-14 h-14 bg-trust/10 rounded-2xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">💄</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-trust mb-2">Макияж</h3>
+                    <p class="text-gray-600 text-sm mb-4">Дневной, вечерний и свадебный макияж</p>
+                    <span class="price-tag">от 3000 ₽</span>
+                </div>
+                
+                <!-- Service 8 -->
+                <div class="service-card p-6 rounded-2xl fade-in" style="transition-delay: 0.7s;">
+                    <div class="w-14 h-14 bg-anticipation/10 rounded-2xl flex items-center justify-center mb-4">
+                        <span class="text-3xl">💆</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-trust mb-2">Уход</h3>
+                    <p class="text-gray-600 text-sm mb-4">Ботокс, ламинирование, кератин для волос</p>
+                    <span class="price-tag">от 2000 ₽</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prices Section -->
+    <section id="prices" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="inline-block px-4 py-2 bg-trust/10 text-trust rounded-full text-sm font-medium mb-4">
+                    💰 Прозрачные цены
+                </span>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-trust mb-4">
+                    Прайс-лист
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Честные цены без скрытых платежей
+                </p>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- Price Item 1 -->
+                <div class="flex justify-between items-center p-4 bg-soft rounded-xl fade-in hover:bg-love/5 transition-colors">
+                    <div>
+                        <h3 class="font-medium text-trust">Женская стрижка</h3>
+                        <p class="text-sm text-gray-500">Любая сложность</p>
+                    </div>
+                    <span class="font-bold text-love">от 300 ₽</span>
+                </div>
+                
+                <!-- Price Item 2 -->
+                <div class="flex justify-between items-center p-4 bg-soft rounded-xl fade-in hover:bg-love/5 transition-colors">
+                    <div>
+                        <h3 class="font-medium text-trust">Маникюр + гель-лак</h3>
+                        <p class="text-sm text-gray-500">Комплексная услуга</p>
+                    </div>
+                    <span class="font-bold text-love">2000 ₽</span>
+                </div>
+                
+                <!-- Price Item 3 -->
+                <div class="flex justify-between items-center p-4 bg-soft rounded-xl fade-in hover:bg-love/5 transition-colors">
+                    <div>
+                        <h3 class="font-medium text-trust">Наращивание ногтей</h3>
+                        <p class="text-sm text-gray-500">Любая длина</p>
+                    </div>
+                    <span class="font-bold text-love">3500 ₽</span>
+                </div>
+                
+                <!-- Price Item 4 -->
+                <div class="flex justify-between items-center p-4 bg-soft rounded-xl fade-in hover:bg-love/5 transition-colors">
+                    <div>
+                        <h3 class="font-medium text-trust">Сложное окрашивание</h3>
+                        <p class="text-sm text-gray-500">Мелирование, колорирование</p>
+                    </div>
+                    <span class="font-bold text-love">от 1500 ₽</span>
+                </div>
+                
+                <!-- Price Item 5 -->
+                <div class="flex justify-between items-center p-4 bg-soft rounded-xl fade-in hover:bg-love/5 transition-colors">
+                    <div>
+                        <h3 class="font-medium text-trust">Ламинирование ресниц</h3>
+                        <p class="text-sm text-gray-500">С окрашиванием</p>
+                    </div>
+                    <span class="font-bold text-love">2500 ₽</span>
+                </div>
+                
+                <!-- Price Item 6 -->
+                <div class="flex justify-between items-center p-4 bg-soft rounded-xl fade-in hover:bg-love/5 transition-colors">
+                    <div>
+                        <h3 class="font-medium text-trust">Коррекция бровей</h3>
+                        <p class="text-sm text-gray-500">Воск + пинцет</p>
+                    </div>
+                    <span class="font-bold text-love">800 ₽</span>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8 fade-in">
+                <p class="text-sm text-gray-500 mb-4">
+                    🎁 Скидки многодетным, пенсионерам и ветеранам
+                </p>
+                <a href="https://t.me/Salon_krasotyy" target="_blank" class="inline-flex items-center text-love font-medium hover:text-love-dark transition-colors">
+                    Узнать подробнее
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gradient-to-br from-calm-light to-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="inline-block px-4 py-2 bg-love/10 text-love rounded-full text-sm font-medium mb-4">
+                    💬 Отзывы
+                </span>
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-trust mb-4">
+                    Что говорят клиенты
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial p-6 rounded-2xl shadow-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Лучший салон в районе! Мастера профессионалы, атмосфера уютная. 
+                        Хожу уже полгода, всегда довольна результатом!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-love/20 rounded-full flex items-center justify-center text-love font-bold">А</div>
+                        <div class="ml-3">
+                            <div class="font-medium text-trust">Анна К.</div>
+                            <div class="text-sm text-gray-500">Постоянный клиент</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial p-6 rounded-2xl shadow-lg fade-in" style="transition-delay: 0.1s;">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Очень довольна маникюром! Держится больше 3 недель без сколов. 
+                        Цены адекватные, качество на высоте."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-calm/30 rounded-full flex items-center justify-center text-anticipation-dark font-bold">М</div>
+                        <div class="ml-3">
+                            <div class="font-medium text-trust">Мария В.</div>
+                            <div class="text-sm text-gray-500">Клиент 6 месяцев</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial p-6 rounded-2xl shadow-lg fade-in" style="transition-delay: 0.2s;">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4 italic">
+                        "Приветливый персонал, чистота, стерильность. 
+                        Рядом с метро, очень удобно. Рекомендую!"
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-trust/10 rounded-full flex items-center justify-center text-trust font-bold">Е</div>
+                        <div class="ml-3">
+                            <div class="font-medium text-trust">Елена С.</div>
+                            <div class="text-sm text-gray-500">Клиент 1 год</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-trust to-trust-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <span class="inline-block px-4 py-2 bg-white/10 rounded-full text-sm font-medium mb-4">
+                        📍 Контакты
+                    </span>
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold mb-6">
+                        Ждём вас в гости
+                    </h2>
+                    <p class="text-lg opacity-90 mb-8">
+                        Запишитесь на процедуру прямо сейчас через Telegram или позвоните нам
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl">📍</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Адрес</h3>
+                                <p class="opacity-90">Москва, Уральская улица, д.6, к.1 (2 этаж)</p>
+                                <p class="text-sm opacity-70">Район Гольяново, м. Щёлковская (0.6 км)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl">📱</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Связь</h3>
+                                <p class="opacity-90">Telegram: @Salon_krasotyy</p>
+                                <p class="opacity-90">Тел: +7 (980) 410-74-64</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="text-2xl">🕐</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold mb-1">Режим работы</h3>
+                                <p class="opacity-90">Ежедневно: 10:00 - 20:00</p>
+                                <p class="text-sm opacity-70">По предварительной записи</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="https://t.me/Salon_krasotyy" target="_blank" class="inline-flex items-center px-8 py-4 bg-white text-trust rounded-full font-medium hover:bg-calm-light transition-colors">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.52-1.4.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.44-.42-1.38-.88.03-.24.37-.49 1.03-.75 4.04-1.76 6.74-2.92 8.09-3.48 3.85-1.6 4.64-1.89 5.17-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.13-.03.26z"/>
+                            </svg>
+                            Написать в Telegram
+                        </a>
+                        <a href="tel:+79804107464" class="inline-flex items-center px-8 py-4 border-2 border-white text-white rounded-full font-medium hover:bg-white hover:text-trust transition-all">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            Позвонить
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="fade-in" style="transition-delay: 0.2s;">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8">
+                        <h3 class="font-display text-2xl font-bold mb-6">Быстрая запись</h3>
+                        <form class="space-y-4" onsubmit="handleSubmit(event)">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Ваше имя</label>
+                                <input type="text" placeholder="Анна" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:border-white/50 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Телефон</label>
+                                <input type="tel" placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:border-white/50 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Услуга</label>
+                                <select class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:border-white/50 transition-colors">
+                                    <option value="" class="text-gray-800">Выберите услугу</option>
+                                    <option value="manicure" class="text-gray-800">Маникюр</option>
+                                    <option value="pedicure" class="text-gray-800">Педикюр</option>
+                                    <option value="nails" class="text-gray-800">Наращивание</option>
+                                    <option value="lashes" class="text-gray-800">Ресницы</option>
+                                    <option value="brows" class="text-gray-800">Брови</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-love to-love-dark text-white rounded-xl font-medium hover-lift btn-pulse">
+                                Отправить заявку
+                            </button>
+                        </form>
+                        <p class="text-sm opacity-70 mt-4 text-center">
+                            Мы свяжемся с вами в течение 15 минут
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-2xl">💅</span>
+                        <span class="font-display font-bold text-xl">Етрия</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Студия маникюра и педикюра в Москве. 
+                        Качество, профессионализм, любовь к клиенту.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Услуги</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-love transition-colors">Маникюр</a></li>
+                        <li><a href="#" class="hover:text-love transition-colors">Педикюр</a></li>
+                        <li><a href="#" class="hover:text-love transition-colors">Наращивание</a></li>
+                        <li><a href="#" class="hover:text-love transition-colors">Ресницы и брови</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Информация</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#about" class="hover:text-love transition-colors">О нас</a></li>
+                        <li><a href="#portfolio" class="hover:text-love transition-colors">Портфолио</a></li>
+                        <li><a href="#prices" class="hover:text-love transition-colors">Цены</a></li>
+                        <li><a href="#contact" class="hover:text-love transition-colors">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Контакты</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>📍 м. Щёлковская</li>
+                        <li>📱 @Salon_krasotyy</li>
+                        <li>🕐 10:00 - 20:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    © 2026 Студия маникюра "Етрия". Все права защищены.
+                </p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="https://t.me/Salon_krasotyy" target="_blank" class="text-gray-400 hover:text-love transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.52-1.4.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.44-.42-1.38-.88.03-.24.37-.49 1.03-.75 4.04-1.76 6.74-2.92 8.09-3.48 3.85-1.6 4.64-1.89 5.17-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.13-.03.26z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('open');
+        }
+
+        // Form submit handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
+            event.target.reset();
+        }
+
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
